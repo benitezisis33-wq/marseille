@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a1d" />
+    <title>La piste — Marseille</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell" id="game-shell">
+      <canvas id="game" aria-label="Ville 3D explorable de Marseille"></canvas>
+
+      <header class="top-hud hud-layer" aria-live="polite">
+        <div class="brand glass">
+          <span class="brand-mark">M</span>
+          <span>MARSEILLE <small>LA PISTE</small></span>
+        </div>
+        <section class="mission-card glass">
+          <span class="eyebrow" id="mission-count">MISSION 1 / 4</span>
+          <strong id="mission-name">Le mécanicien du port</strong>
+          <span id="mission-hint">Rejoins le point de rendez-vous</span>
+          <div class="mission-progress"><i id="progress-fill"></i></div>
+        </section>
+        <nav class="world-toolbar glass" aria-label="Réglages de la ville">
+          <div class="time-preset" aria-label="Moment de la journée">
+            <button class="active" data-time="golden" type="button" title="Heure dorée">☼ <span>Or</span></button>
+            <button data-time="midday" type="button" title="Plein jour">☀ <span>Jour</span></button>
+            <button data-time="blue" type="button" title="Heure bleue">◐ <span>Bleue</span></button>
+            <button data-time="night" type="button" title="Nuit">☾ <span>Nuit</span></button>
+          </div>
+          <i class="toolbar-divider"></i>
+          <button class="tool-button" id="teleport-toggle" type="button">⌖ <span>Destinations</span></button>
+          <button class="tool-button" id="map-toggle" type="button">▦ <span>Carte</span> <kbd>M</kbd></button>
+          <button class="tool-icon" id="sound-toggle" type="button" title="Son activé / coupé">♫</button>
+          <button class="tool-icon" id="hud-toggle" type="button" title="Masquer l’interface">◉</button>
+        </nav>
+        <div class="score-card glass"><span class="eyebrow">POINTS</span><strong id="score">0000</strong></div>
+      </header>
+
+      <aside class="minimap-card glass hud-layer">
+        <div class="minimap-heading"><span id="location">VIEUX-PORT · MARSEILLE</span><button id="minimap-open" type="button" title="Ouvrir la carte">M</button></div>
+        <canvas id="minimap" width="280" height="170" aria-label="Mini-carte de Marseille"></canvas>
+        <div class="objective"><span class="objective-dot"></span><span id="objective-text">Rejoins la voiture · E pour monter</span></div>
+        <div class="progress-caption"><span>PISTE</span><strong id="progress-text">0 / 4</strong></div>
+      </aside>
+
+      <nav class="mode-switch glass hud-layer" aria-label="Mode de déplacement">
+        <button class="active" data-mode="walk" type="button"><span>♟</span> À pied <kbd>1</kbd></button>
+        <button data-mode="drive" type="button"><span>▰</span> Voiture <kbd>2</kbd></button>
+        <button data-mode="cycle" type="button"><span>◉</span> Vélo <kbd>3</kbd></button>
+        <button data-mode="fly" type="button"><span>✦</span> Vol libre <kbd>4</kbd></button>
+      </nav>
+
+      <section class="telemetry glass hud-layer">
+        <div class="telemetry-title"><span id="mode-label">EXPLORATION À PIED</span><span>ALT <b id="altitude">0</b> m</span></div>
+        <div class="speed-readout"><strong id="speed">0</strong><span>km/h</span></div>
+        <div class="speed-bar"><i id="speed-fill"></i></div>
+        <div class="camera-row">
+          <button id="camera-prev" type="button" aria-label="Caméra précédente">‹</button>
+          <button id="camera-name" type="button">3e personne · poursuite <kbd>V</kbd></button>
+          <button id="camera-next" type="button" aria-label="Caméra suivante">›</button>
+        </div>
+      </section>
+
+      <section class="teleport-menu glass hud-layer" id="teleport-menu" aria-label="Destinations de Marseille" hidden>
+        <div class="menu-heading"><span>ALLER À</span><button id="teleport-close" type="button" aria-label="Fermer">×</button></div>
+        <div class="destination-list">
+          <button data-x="112" data-z="-2" type="button"><b>01</b><span>Vieux-Port<small>Quai du Port</small></span><i>↗</i></button>
+          <button data-x="52" data-z="-30" type="button"><b>02</b><span>Le Panier<small>Montée des Accoules</small></span><i>↗</i></button>
+          <button data-x="-11" data-z="-32" type="button"><b>03</b><span>Notre-Dame<small>La Bonne Mère</small></span><i>↗</i></button>
+          <button data-x="74" data-z="31" type="button"><b>04</b><span>Cours Julien<small>La Plaine</small></span><i>↗</i></button>
+          <button data-x="35" data-z="-30" type="button"><b>05</b><span>La Joliette<small>Les Docks</small></span><i>↗</i></button>
+          <button data-x="106" data-z="32" type="button"><b>06</b><span>Les hauteurs<small>Quartiers Nord</small></span><i>↗</i></button>
+        </div>
+      </section>
+
+      <section class="map-overlay" id="map-overlay" hidden>
+        <div class="map-dialog glass">
+          <div class="map-title"><div><span class="eyebrow">PLAN DE LA VILLE</span><h2>Marseille</h2></div><button id="map-close" type="button" aria-label="Fermer la carte">×</button></div>
+          <p>Clique sur le plan pour te déplacer. Les repères dorés indiquent les destinations.</p>
+          <canvas id="full-map" width="980" height="580" aria-label="Carte interactive de Marseille"></canvas>
+          <div class="map-legend"><span><i class="legend-player"></i> Ta position</span><span><i class="legend-goal"></i> Destination</span><kbd>ÉCHAP</kbd> fermer</div>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status"></div>
+
+      <section class="overlay" id="overlay">
+        <div class="dialog">
+          <div class="dialog-kicker" id="dialog-kicker">UNE AVENTURE À MARSEILLE</div>
+          <h1 id="dialog-title">La piste<br /><em>du large</em></h1>
+          <p id="dialog-copy">Son fils a disparu. À travers les quartiers de Marseille, chaque rencontre révèle un nouvel indice. Retrouve-le, mission après mission.</p>
+          <div class="dialog-controls"><span><b>ZQSD / FLÈCHES</b> marcher, tourner et conduire</span><span><b>SOURIS</b> glisser pour regarder · molette pour zoomer</span><span><b>1–4</b> modes · <b>V</b> caméra · <b>M</b> carte</span><span><b>E</b> voiture · <b>ESPACE</b> sauter / monter · <b>P</b> pause</span></div>
+          <button id="dialog-button" type="button">Lancer l’aventure <span>→</span></button>
+          <p class="prototype-note">Explore la ville · suis les repères dorés pour avancer</p>
+        </div>
+      </section>
+    </main>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" } }
+    </script>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
