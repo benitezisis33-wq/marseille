@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable – 404</title>
+  <style>
+    :root {
+      --fond: #f3f8fb;
+      --texte: #12324a;
+      --accent: #0b6fa4;
+      --accent-fonce: #084f76;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fond: #0d1f2d;
+        --texte: #e8f1f7;
+        --accent: #4fb0e0;
+        --accent-fonce: #7cc6ec;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: Georgia, "Times New Roman", serif;
+      text-align: center;
+    }
+    main { max-width: 480px; }
+    .code {
+      margin: 0;
+      font-size: clamp(5rem, 22vw, 9rem);
+      line-height: 1;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    h1 { margin: 12px 0 8px; font-size: 1.6rem; }
+    p { margin: 0 0 28px; font-size: 1.1rem; line-height: 1.5; }
+    a {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover { background: var(--accent-fonce); }
+    a:focus-visible { outline: 3px solid var(--texte); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">404</p>
+    <h1>Page introuvable</h1>
+    <p>Cette page n’existe pas ou a été déplacée.</p>
+    <a href="/">Retour à l’accueil</a>
+  </main>
+</body>
+</html>
