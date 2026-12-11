@@ -4,6 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101a1d" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=car-20261211a" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=car-20261211a" />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="./favicon.ico?v=car-20261211a" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=car-20261211a" />
     <title>La piste — Marseille</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -72,6 +76,7 @@
           <button data-x="74" data-z="31" type="button"><b>04</b><span>Cours Julien<small>La Plaine</small></span><i>↗</i></button>
           <button data-x="35" data-z="-30" type="button"><b>05</b><span>La Joliette<small>Les Docks</small></span><i>↗</i></button>
           <button data-x="106" data-z="32" type="button"><b>06</b><span>Les hauteurs<small>Quartiers Nord</small></span><i>↗</i></button>
+          <button data-x="68" data-z="50" type="button"><b>07</b><span>Parc urbain<small>Allée des platanes</small></span><i>↗</i></button>
         </div>
       </section>
 
@@ -91,15 +96,43 @@
           <div class="dialog-kicker" id="dialog-kicker">UNE AVENTURE À MARSEILLE</div>
           <h1 id="dialog-title">La piste<br /><em>du large</em></h1>
           <p id="dialog-copy">Son fils a disparu. À travers les quartiers de Marseille, chaque rencontre révèle un nouvel indice. Retrouve-le, mission après mission.</p>
-          <div class="dialog-controls"><span><b>ZQSD / FLÈCHES</b> marcher, tourner et conduire</span><span><b>SOURIS</b> glisser pour regarder · molette pour zoomer</span><span><b>1–4</b> modes · <b>V</b> caméra · <b>M</b> carte</span><span><b>E</b> voiture · <b>ESPACE</b> sauter / monter · <b>P</b> pause</span></div>
+          <div class="dialog-controls"><span><b>ZQSD / FLÈCHES</b> marcher, tourner et conduire</span><span><b>MAJ / L3</b> courir · <b>ESPACE / A</b> sauter</span><span><b>SOURIS</b> glisser pour regarder · molette pour zoomer</span><span><b>1–4</b> modes · <b>V</b> caméra · <b>M</b> carte</span><span><b>E / Y</b> monter ou sortir · <b>P</b> pause</span></div>
           <button id="dialog-button" type="button">Lancer l’aventure <span>→</span></button>
-          <p class="prototype-note">Explore la ville · suis les repères dorés pour avancer</p>
+          <p class="prototype-note">Explore Marseille · conduis · suis les repères pour retrouver ton fils</p>
         </div>
       </section>
     </main>
-    <script type="importmap">
-      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" } }
+    <script>
+      function showGameModuleError() {
+        const fileMode = location.protocol === 'file:';
+        document.querySelector('#dialog-kicker').textContent = fileMode ? 'OUVERTURE LOCALE BLOQUÉE' : 'ERREUR DE CHARGEMENT';
+        document.querySelector('#dialog-title').innerHTML = fileMode ? 'Lance le<br /><em>serveur</em>' : 'Le moteur<br /><em>ne charge pas</em>';
+        document.querySelector('#dialog-copy').textContent = fileMode
+          ? 'Safari affiche la page comme un fichier local et bloque ses modules JavaScript. Ferme cet onglet, puis double-clique sur « Lancer La piste.command » dans le dossier du jeu.'
+          : 'Le module du jeu ou une dépendance Three.js n’a pas pu être chargée. Vérifie la connexion Internet et les erreurs de chargement dans la console Safari.';
+        const startButton = document.querySelector('#dialog-button');
+        if (startButton) startButton.textContent = fileMode ? 'Double-cliquer sur Lancer La piste.command' : 'Recharger la page';
+        if (!fileMode && startButton) startButton.onclick = () => location.reload();
+      }
+      window.showGameModuleError = showGameModuleError;
+      if (location.protocol === 'file:') {
+        const startButton = document.querySelector('#dialog-button');
+        const note = document.querySelector('.prototype-note');
+        if (note) note.textContent = 'Ouvert en fichier local : double-clique sur « Lancer La piste.command » pour démarrer le jeu.';
+        startButton?.addEventListener('click', () => {
+          document.querySelector('#dialog-kicker').textContent = 'DÉMARRAGE LOCAL REQUIS';
+          document.querySelector('#dialog-title').innerHTML = 'Ouvre le<br /><em>lanceur</em>';
+          document.querySelector('#dialog-copy').textContent = 'Safari ne peut pas exécuter le moteur 3D depuis un fichier local. Ferme cet onglet, puis double-clique sur « Lancer La piste.command » dans le dossier du jeu.';
+          startButton.textContent = 'Double-cliquer sur Lancer La piste.command';
+        }, { once: true });
+      }
     </script>
-    <script type="module" src="game.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      } }
+    </script>
+    <script type="module" src="game.js?v=systems-split-20261211a" onerror="showGameModuleError()"></script>
   </body>
 </html>
